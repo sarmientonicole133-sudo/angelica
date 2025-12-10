@@ -1,0 +1,21 @@
+# Nixpacks configuration for Laravel application
+
+[phases.setup]
+name = "Setup PHP and Composer"
+
+[phases.setup.packages]
+apt = ["curl", "git", "libpng-dev", "libonig-dev", "libxml2-dev", "zip", "unzip"]
+
+[phases.setup.commands]
+0 = "curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer"
+
+[phases.build]
+name = "Install Dependencies"
+
+[phases.build.commands]
+0 = "composer install --optimize-autoloader --no-dev"
+1 = "cp .env.example .env"
+2 = "php artisan key:generate"
+
+[start]
+cmd = "php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"
